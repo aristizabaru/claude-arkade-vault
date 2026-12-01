@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prototipo standalone (React + Babel en el navegador), fuera del build de Next.js.
+    "references/**",
   ]),
 ]);
 

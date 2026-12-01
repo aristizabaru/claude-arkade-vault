@@ -2,6 +2,21 @@
 
 Es una plataforma para jugar online y competir por la mayor cantidad de puntos.
 
+## Rutas
+
+| Ruta | Pantalla |
+| --- | --- |
+| `/` | Biblioteca: buscador, filtro por categoría y grilla de juegos |
+| `/juegos/[id]` | Detalle del juego con ranking lateral |
+| `/juegos/[id]/jugar` | Reproductor con HUD, marco CRT y fin de juego |
+| `/acceso` | Iniciar sesión / crear cuenta (simulado) |
+| `/salon` | Salón de la Fama: podio y tabla por juego |
+
+Todo es ficticio por ahora: los juegos y rankings salen de `src/app/_data/`, el
+acceso acepta cualquier dato y la sesión (`av_user`) y las puntuaciones
+(`av_scores`) se guardan en `localStorage`. El reproductor simula la
+puntuación; todavía no hay ningún juego real.
+
 ## Usa Spec Driven Design
 
 Basado en /spec y /spec-impl

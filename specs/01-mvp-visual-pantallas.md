@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de todas las pantallas de Arcade Vault
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** Ninguna (el tema base ya existe en `src/app/globals.css` desde el merge `01-styles`)
 > **Fecha:** 2026-12-01
 > **Objetivo:** Portar a Next.js las cinco pantallas del prototipo `references/templates/` (biblioteca, detalle, reproductor, acceso y salón de la fama) con datos ficticios y sin implementar ningún juego.
@@ -88,10 +88,23 @@ export type ScoreRow = {
   date: string;          // "dd/mm/2026"
 };
 
-export async function getScores(gameId: string, count?: number): Promise<ScoreRow[]>;
+export const detailSeed: (gameId: string) => number; // id.length * 17 + 3
+export const hallSeed: (gameId: string) => number;   // id.length * 23 + 7
+
+// count por defecto: 12. seed por defecto: hallSeed(gameId).
+export async function getScores(
+  gameId: string,
+  count?: number,
+  seed?: number,
+): Promise<ScoreRow[]>;
 ```
 
-`getScores` usa el generador determinista `seededScores(seed, count)` del template con la misma semilla por pantalla (`id.length * 17 + 3` y 10 filas en el detalle; `id.length * 23 + 7` y 12 filas en el salón), para que el resultado sea estable entre renders.
+`getScores` usa el generador determinista `seededScores(seed, count)` del template, para que el resultado sea estable entre renders. El número de filas y la semilla son independientes y cada pantalla pasa la suya:
+
+- Detalle: `getScores(id, 10, detailSeed(id))`.
+- Salón: `getScores(id)` (12 filas y `hallSeed(id)` por defecto).
+
+La semilla solo existe por el generador ficticio: al pasar a una DB real desaparecen `seed`, `detailSeed` y `hallSeed`.
 
 ```ts
 // src/app/_lib/session.tsx  (client)
@@ -138,29 +151,29 @@ Cada paso deja la app compilando y ejecutable.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` terminan sin errores.
-- [ ] La consola del navegador no muestra errores ni avisos de hidratación en ninguna de las cinco rutas.
-- [ ] `/` muestra 8 tarjetas de juego, cada una con su portada distinta.
-- [ ] Escribir "caida" en el buscador deja solo la tarjeta CAÍDA, y una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
-- [ ] El chip `SHOOTER` muestra exactamente INVASORES y ROCAS.
-- [ ] Hacer clic en una tarjeta o en JUGAR navega a `/juegos/[id]` del juego correcto.
-- [ ] `/juegos/inexistente` devuelve la página 404 de Next.js.
-- [ ] El detalle muestra 10 filas de ranking con las tres primeras destacadas y el mismo ranking tras recargar.
-- [ ] "▶ JUGAR AHORA" lleva a `/juegos/[id]/jugar` y "VOLVER AL VAULT" a `/`.
-- [ ] En el reproductor la puntuación sube sola cada ~220 ms, PAUSA la detiene y REANUDAR la retoma.
-- [ ] El botón FIN abre el modal "FIN DEL JUEGO" con la puntuación final.
-- [ ] En el modal, GUARDAR PUNTUACIÓN añade una entrada a `av_scores` en `localStorage` y muestra "PUNTUACIÓN GUARDADA_".
-- [ ] El campo de iniciales del modal convierte a mayúsculas y limita a 10 caracteres.
-- [ ] JUGAR DE NUEVO reinicia puntuación, vidas y nivel; SALIR vuelve al detalle.
-- [ ] En `/acceso`, enviar el formulario vacío inicia sesión como `PLAYER1` y redirige a `/`.
-- [ ] En `/acceso`, la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
-- [ ] Tras iniciar sesión el nav muestra el nombre en mayúsculas, que persiste al recargar; hacer clic en él cierra la sesión.
-- [ ] "JUGAR COMO INVITADO" redirige a `/` sin sesión, y el reproductor muestra `INVITADO`.
-- [ ] `/salon` muestra podio y 12 filas; cambiar de pestaña cambia el podio y la tabla.
-- [ ] En `/salon` la fila "TU MEJOR MARCA" aparece solo con sesión iniciada.
-- [ ] En un ancho de 375 px no hay scroll horizontal y el nav muestra el botón hamburguesa que abre y cierra el panel.
-- [ ] No existe ninguna clase del template (`.card`, `.av-grid`, `.crt`, `.cover-*`) en `globals.css`; todo el estilo sale de utilidades Tailwind, `@theme` y `@utility`.
-- [ ] No quedan textos de Create Next App ni `lang="en"` en `layout.tsx`.
+- [x] `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build` terminan sin errores.
+- [x] La consola del navegador no muestra errores ni avisos de hidratación en ninguna de las cinco rutas.
+- [x] `/` muestra 8 tarjetas de juego, cada una con su portada distinta.
+- [x] Escribir "caida" en el buscador deja solo la tarjeta CAÍDA, y una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
+- [x] El chip `SHOOTER` muestra exactamente INVASORES y ROCAS.
+- [x] Hacer clic en una tarjeta o en JUGAR navega a `/juegos/[id]` del juego correcto.
+- [x] `/juegos/inexistente` muestra la página 404 de Next.js (con `noindex`). El estado HTTP es 200: con `cacheComponents` el shell se envía antes de ejecutar `notFound()`, y devolver un 404 real exigiría un `proxy.ts`, que queda fuera de este spec.
+- [x] El detalle muestra 10 filas de ranking con las tres primeras destacadas y el mismo ranking tras recargar.
+- [x] "▶ JUGAR AHORA" lleva a `/juegos/[id]/jugar` y "VOLVER AL VAULT" a `/`.
+- [x] En el reproductor la puntuación sube sola cada ~220 ms, PAUSA la detiene y REANUDAR la retoma.
+- [x] El botón FIN abre el modal "FIN DEL JUEGO" con la puntuación final.
+- [x] En el modal, GUARDAR PUNTUACIÓN añade una entrada a `av_scores` en `localStorage` y muestra "PUNTUACIÓN GUARDADA_".
+- [x] El campo de iniciales del modal convierte a mayúsculas y limita a 10 caracteres.
+- [x] JUGAR DE NUEVO reinicia puntuación, vidas y nivel; SALIR vuelve al detalle.
+- [x] En `/acceso`, enviar el formulario vacío inicia sesión como `PLAYER1` y redirige a `/`.
+- [x] En `/acceso`, la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
+- [x] Tras iniciar sesión el nav muestra el nombre en mayúsculas, que persiste al recargar; hacer clic en él cierra la sesión.
+- [x] "JUGAR COMO INVITADO" redirige a `/` sin sesión, y el reproductor muestra `INVITADO`.
+- [x] `/salon` muestra podio y 12 filas; cambiar de pestaña cambia el podio y la tabla.
+- [x] En `/salon` la fila "TU MEJOR MARCA" aparece solo con sesión iniciada.
+- [x] En un ancho de 375 px no hay scroll horizontal y el nav muestra el botón hamburguesa que abre y cierra el panel.
+- [x] No existe ninguna clase del template (`.card`, `.av-grid`, `.crt`, `.cover-*`) en `globals.css`; todo el estilo sale de utilidades Tailwind, `@theme` y `@utility`.
+- [x] No quedan textos de Create Next App ni `lang="en"` en `layout.tsx`.
 
 ---
 
