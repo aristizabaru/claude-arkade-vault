@@ -43,6 +43,10 @@ Large features start with a spec, not code. The user invokes both steps by hand:
 - Everything is mocked: games and seeded leaderboards come from `data.jsx`, login accepts any input, user and scores persist in `localStorage` (`av_user`, `av_scores`), and the player screen simulates a score counter instead of running a game.
 - `styles.css` holds the theme (neon palette as CSS variables, `Press Start 2P` and `JetBrains Mono` fonts, game cover art drawn in CSS).
 
+## UX / Design skills
+- For reviewing files for compliance with Web Interface Guidelines, use /web-design-guidelines skill.
+- For guidance to implement distinctive, intentional visual design when building new UI or reshaping an existing one, use /frontend-design skill
+
 ## Next.js configuration
 
 `next.config.ts` enables non-default behavior that affects how code must be written:
