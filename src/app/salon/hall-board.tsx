@@ -16,7 +16,7 @@ const TIER = [
 ];
 
 const ROW_GRID =
-  "grid grid-cols-[50px_1fr_90px_90px] items-center gap-2.5 px-3 py-2.5 text-xs min-[721px]:grid-cols-[70px_1fr_1fr_140px] min-[721px]:px-[18px] min-[721px]:py-3 min-[721px]:text-[13px]";
+  "grid grid-cols-[50px_1fr_90px_90px] items-center gap-2.5 px-3 py-2.5 text-[12px] min-[721px]:grid-cols-[70px_1fr_1fr_140px] min-[721px]:px-[18px] min-[721px]:py-3 min-[721px]:text-[13px]";
 
 type SlotProps = {
   row: ScoreRow;
@@ -34,15 +34,15 @@ function PodiumSlot({ row, label, border, rankColor, champion }: SlotProps) {
       )}
       <div
         className={`font-pixel [text-shadow:0_0_12px_currentColor] ${rankColor} ${
-          champion ? "mt-1 text-4xl" : "text-[28px]"
+          champion ? "mt-1 text-[36px]" : "text-[28px]"
         }`}
       >
         {label}
       </div>
-      <div className="mt-2 font-pixel text-xs tracking-[0.06em]">{row.name}</div>
+      <div className="mt-2 font-pixel text-[12px] tracking-[0.06em]">{row.name}</div>
       <div
         className={`mt-2 font-pixel text-cyan [text-shadow:0_0_8px_rgba(0,245,255,0.5)] ${
-          champion ? "text-xl" : "text-base"
+          champion ? "text-[20px]" : "text-[16px]"
         }`}
       >
         {fmt(row.score)}
@@ -133,7 +133,7 @@ export function HallBoard({
               <div role="cell" className="text-ink">{r.name}</div>
               <div
                 role="cell"
-                className={`font-pixel text-xs ${tier?.sc ?? "text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.4)]"}`}
+                className={`font-pixel text-[12px] ${tier?.sc ?? "text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.4)]"}`}
               >
                 {fmt(r.score)}
               </div>
@@ -154,7 +154,7 @@ export function HallBoard({
             >
               <div role="cell" className="font-pixel text-[11px] text-yellow">#{pad(youRank)}</div>
               <div role="cell" className="text-yellow">{user.name}</div>
-              <div role="cell" className="font-pixel text-xs text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.5)]">
+              <div role="cell" className="font-pixel text-[12px] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.5)]">
                 {fmt(youScore)}
               </div>
               <div role="cell" className="text-ink-faint">11/05/2026</div>

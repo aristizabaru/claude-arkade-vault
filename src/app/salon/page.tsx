@@ -17,7 +17,7 @@ export default async function SalonPage() {
   return (
     <div className="mx-auto mt-8 mb-20 max-w-[1200px] animate-fade-in px-4 sm:px-8">
       <header className="mb-7 text-center">
-        <h1 className="m-0 bg-linear-to-b from-yellow to-magenta bg-clip-text font-pixel text-transparent tracking-[0.08em] [font-size:clamp(24px,4.5vw,44px)] [filter:drop-shadow(0_0_14px_rgba(245,255,0,0.4))]">
+        <h1 className="m-0 bg-linear-to-b/srgb from-yellow to-magenta bg-clip-text font-pixel text-transparent tracking-[0.08em] [font-size:clamp(24px,4.5vw,44px)] [filter:drop-shadow(0_0_14px_rgba(245,255,0,0.4))]">
           SALÓN DE LA FAMA
         </h1>
         <p className="pixel mt-3 text-[10px] tracking-[0.1em] text-ink-dim">

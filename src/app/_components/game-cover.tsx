@@ -45,8 +45,9 @@ const COVERS: Record<CoverId, string> = {
     "[background:radial-gradient(circle_at_50%_50%,#0a0a30,#000)]",
     "after:absolute after:inset-0 after:content-['']",
     "after:[background:radial-gradient(circle_at_22%_30%,#888_0_18px,transparent_19px),radial-gradient(circle_at_75%_60%,#aaa_0_26px,transparent_27px),radial-gradient(circle_at_50%_80%,#777_0_14px,transparent_15px),radial-gradient(circle_at_88%_22%,#00f5ff_0_2px,transparent_3px),radial-gradient(circle_at_12%_70%,#00f5ff_0_2px,transparent_3px),radial-gradient(circle_at_60%_20%,#00f5ff_0_2px,transparent_3px)]",
-    "before:absolute before:left-[48%] before:top-[44%] before:content-['▲']",
-    "before:text-[22px] before:text-[#f5ff00] before:[text-shadow:0_0_8px_#f5ff00]",
+    // Triángulo dibujado con clip-path: el glifo ▲ depende de la fuente de respaldo y cambia de tamaño.
+    "before:absolute before:left-1/2 before:top-[52%] before:h-[13px] before:w-3.5 before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[#f5ff00] before:content-['']",
+    "before:[clip-path:polygon(50%_0,100%_100%,0_100%)]",
   ].join(" "),
 
   rana: [

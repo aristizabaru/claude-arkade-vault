@@ -45,14 +45,14 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
           <h1 className="neon-cyan m-0 font-pixel tracking-[0.06em] [font-size:clamp(20px,3vw,32px)]">
             {game.title}
           </h1>
-          <p className="m-0 text-sm leading-[1.7] text-ink-dim">{game.long}</p>
+          <p className="m-0 text-[14px] leading-[1.7] text-ink-dim">{game.long}</p>
 
           <dl className="mt-2 grid grid-cols-3 gap-px border border-line bg-line">
             <div className="bg-bg-2 p-3.5">
               <dt className="text-[10px] uppercase tracking-[0.12em] text-ink-faint">
                 Partidas
               </dt>
-              <dd className="m-0 mt-1.5 font-pixel text-base text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.5)]">
+              <dd className="m-0 mt-1.5 font-pixel text-[16px] text-cyan [text-shadow:0_0_6px_rgba(0,245,255,0.5)]">
                 {game.plays}
               </dd>
             </div>
@@ -60,7 +60,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
               <dt className="text-[10px] uppercase tracking-[0.12em] text-ink-faint">
                 Mejor global
               </dt>
-              <dd className="m-0 mt-1.5 font-pixel text-base text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]">
+              <dd className="m-0 mt-1.5 font-pixel text-[16px] text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]">
                 {game.best.toLocaleString("es-ES")}
               </dd>
             </div>
@@ -68,7 +68,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
               <dt className="text-[10px] uppercase tracking-[0.12em] text-ink-faint">
                 Dificultad
               </dt>
-              <dd className="m-0 mt-1.5 font-pixel text-base text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.5)]">
+              <dd className="m-0 mt-1.5 font-pixel text-[16px] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.5)]">
                 ★ ★ ★ ☆ ☆
               </dd>
             </div>
@@ -111,7 +111,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
                       {r.date}
                     </span>
                   </span>
-                  <span className={`text-right font-pixel text-xs ${tone || "text-cyan"}`}>
+                  <span className={`text-right font-pixel text-[12px] ${tone || "text-cyan"}`}>
                     {r.score.toLocaleString("es-ES")}
                   </span>
                 </li>

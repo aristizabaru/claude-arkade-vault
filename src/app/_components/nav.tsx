@@ -34,7 +34,7 @@ export function Nav() {
             aria-hidden="true"
             className="size-7 border border-white/20 [background-blend-mode:screen] [background:linear-gradient(45deg,#ff006e_0_50%,transparent_50%),linear-gradient(-45deg,#00f5ff_0_50%,transparent_50%)] shadow-[0_0_12px_rgba(0,245,255,0.55),inset_0_0_6px_rgba(255,0,110,0.5)]"
           />
-          <span className="neon-cyan font-pixel text-xs tracking-[0.12em]">
+          <span className="neon-cyan font-pixel text-[12px] tracking-[0.12em]">
             ARCADE <span className="neon-magenta">VAULT</span>
           </span>
         </Link>

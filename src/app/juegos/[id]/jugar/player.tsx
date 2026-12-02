@@ -22,7 +22,7 @@ function HudStat({
   return (
     <div className="flex flex-col gap-1">
       <div className="text-[10px] uppercase tracking-[0.14em] text-ink-faint">{label}</div>
-      <div className={`font-pixel text-base ${tone}`}>{value}</div>
+      <div className={`font-pixel text-[16px] ${tone}`}>{value}</div>
     </div>
   );
 }
@@ -156,7 +156,7 @@ export function Player({ game }: { game: Game }) {
             <div className="text-[11px] uppercase tracking-[0.2em] text-ink-faint">
               PUNTUACIÓN FINAL
             </div>
-            <div className="mt-4 mb-1.5 font-pixel text-4xl text-yellow [text-shadow:0_0_16px_rgba(245,255,0,0.6)]">
+            <div className="mt-4 mb-1.5 font-pixel text-[36px] text-yellow [text-shadow:0_0_16px_rgba(245,255,0,0.6)]">
               {fmt(score)}
             </div>
 

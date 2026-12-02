@@ -51,12 +51,12 @@ export function GameCard({ game }: { game: Game }) {
             {game.title}
           </Link>
         </h3>
-        <p className="min-h-9 text-xs text-ink-dim">{game.short}</p>
+        <p className="min-h-9 text-[12px] text-ink-dim">{game.short}</p>
 
         <div className="mt-1 flex items-center justify-between gap-2.5">
           <div className="flex flex-col text-[10px] uppercase tracking-[0.08em] text-ink-faint">
             <span>Mejor puntuación</span>
-            <b className="font-pixel text-xs font-normal tracking-[0.06em] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.6)]">
+            <b className="font-pixel text-[12px] font-normal tracking-[0.06em] text-yellow [text-shadow:0_0_6px_rgba(245,255,0,0.6)]">
               {game.best.toLocaleString("es-ES")}
             </b>
           </div>

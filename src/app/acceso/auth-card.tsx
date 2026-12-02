@@ -40,7 +40,7 @@ export function AuthCard() {
           aria-hidden="true"
           className="mx-auto mb-3 size-14 border border-white/20 [background-blend-mode:screen] [background:linear-gradient(45deg,#ff006e_0_50%,transparent_50%),linear-gradient(-45deg,#00f5ff_0_50%,transparent_50%)] shadow-[0_0_16px_rgba(0,245,255,0.55),inset_0_0_8px_rgba(255,0,110,0.5)]"
         />
-        <h1 className="neon-cyan mt-1 mb-0 font-pixel text-base tracking-[0.1em]">
+        <h1 className="neon-cyan mt-1 mb-0 font-pixel text-[16px] tracking-[0.1em]">
           ARCADE VAULT
         </h1>
         <p className="mt-1.5 mb-0 text-[11px] tracking-[0.16em] text-ink-faint">
