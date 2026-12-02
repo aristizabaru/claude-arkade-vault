@@ -40,4 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/.playwright-*
+/.playwright-*/*
+!/.playwright-*/.gitkeep
