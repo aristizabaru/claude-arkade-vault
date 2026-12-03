@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -15,6 +16,8 @@ const eslintConfig = defineConfig([
     // Prototipo standalone (React + Babel en el navegador), fuera del build de Next.js.
     "references/**",
   ]),
+  // Al final: desactiva las reglas de estilo que chocan con Prettier.
+  prettier,
 ]);
 
 export default eslintConfig;

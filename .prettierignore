@@ -1,0 +1,13 @@
+.next/
+out/
+build/
+next-env.d.ts
+pnpm-lock.yaml
+skills-lock.json
+# Prototipo de referencia y skills vendorizadas: no se tocan
+references/
+.agents/
+.claude/skills/
+# Lo reescribe `next dev`
+AGENTS.md
+.playwright-*/
