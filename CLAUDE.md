@@ -18,11 +18,14 @@ pnpm dev                 # dev server
 pnpm build               # production build
 pnpm start               # serve the production build
 pnpm lint                # ESLint flat config; append a path to lint one file
+pnpm format              # Prettier over the whole repo
 pnpm exec next typegen   # regenerate route types (LayoutProps, PageProps, ...)
 pnpm exec tsc --noEmit   # type check (run typegen first if routes changed)
 ```
 
 There is no test framework or test script yet.
+
+A `PostToolUse` hook (`.claude/settings.json` → `.claude/hooks/format-and-lint.sh`) runs Prettier and `eslint --fix` on every file written or edited. When it reports errors, fix them.
 
 ## Workflow: Spec Driven Design
 
